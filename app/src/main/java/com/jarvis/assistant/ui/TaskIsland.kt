@@ -155,6 +155,9 @@ b.expOrb.visibility = View.GONE
 
         // Sound bars: your voice while listening, Jarvis's while speaking.
         val showBars = mode == Mode.LISTENING || speaking
+
+val showDots = mode == Mode.WORKING && !speaking
+b.islandDots.visibility = if (showDots) View.VISIBLE else View.GONE
         b.islandBars.visibility = if (showBars) View.VISIBLE else View.GONE
         b.expBars.visibility = if (showBars) View.VISIBLE else View.GONE
         if (!speaking) {
