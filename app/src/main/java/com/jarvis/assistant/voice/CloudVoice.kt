@@ -230,7 +230,7 @@ class CloudVoice(client: OkHttpClient = OkHttpClient()) {
     private fun name(c: CloudVoiceConfig) = com.jarvis.assistant.CLOUD_VOICES.firstOrNull { it.id == c.id }?.name ?: c.id
 
     companion object {
-        private const val FIRST_AUDIO_TIMEOUT_MS = 1500L
+        private const val FIRST_AUDIO_TIMEOUT_MS = 5000L
         /** Gemini makes the whole clip before sending any of it, so its first sound comes later. */
         private const val GEMINI_FIRST_AUDIO_TIMEOUT_MS = 8000L
 
