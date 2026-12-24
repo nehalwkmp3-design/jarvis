@@ -146,10 +146,12 @@ b.expOrb.visibility = View.GONE
 
         val heard = partial?.invoke().orEmpty()
         b.islandText.text = when {
-            mode == Mode.LISTENING -> heard.ifEmpty { service.getString(R.string.island_listening) }
-            status.isNotEmpty() -> status
-            else -> task ?: service.getString(R.string.island_working)
-        }
+    speaking -> "JARVIS"
+    mode == Mode.LISTENING -> "LISTENING"
+    mode == Mode.WORKING -> "PROCESSING"
+    mode == Mode.DONE -> "DONE"
+    else -> "FAILED"
+}
 
         // Sound bars: your voice while listening, Jarvis's while speaking.
         val showBars = mode == Mode.LISTENING || speaking
