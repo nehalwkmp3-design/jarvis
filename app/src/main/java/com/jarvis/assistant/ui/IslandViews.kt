@@ -98,21 +98,20 @@ class IslandFrame @JvmOverloads constructor(context: Context, attrs: AttributeSe
         val cy = rect.centerY()
         if (gradient == null || gradientFor != cx) {
             gradientFor = cx
-            gradient = SweepGradient(cx, cy,
-                intArrayOf(
-    0x0000D7FF,
-    0x5500D7FF,
-    0xFF00D7FF.toInt(),
-    0x5500D7FF,
-    0x0000D7FF,
-    0x0000D7FF,
-    0x6600D7FF,
-    0x0000D7FF
-,    0x6600D7FF,
-    0x0000D7FF
-),
-floatArrayOf(0f, 0.12f, 0.22f, 0.32f, 0.45f, 0.6f, 0.78f, 1f))
-                floatArrayOf(0f, 0.12f, 0.22f, 0.32f, 0.45f, 0.6f, 0.78f, 1f))
+            gradient = SweepGradient(
+    cx, cy,
+    intArrayOf(
+        0x0000D7FF,
+        0x5500D7FF,
+        0xFF00D7FF.toInt(),
+        0x5500D7FF,
+        0x0000D7FF,
+        0x0000D7FF,
+        0x6600D7FF,
+        0x0000D7FF
+    ),
+    floatArrayOf(0f, 0.12f, 0.22f, 0.32f, 0.45f, 0.6f, 0.78f, 1f)
+)
         }
         val angle = (SystemClock.uptimeMillis() % 2400L) / 2400f * 360f
         matrix.setRotate(angle, cx, cy)
