@@ -99,7 +99,16 @@ class IslandFrame @JvmOverloads constructor(context: Context, attrs: AttributeSe
         if (gradient == null || gradientFor != cx) {
             gradientFor = cx
             gradient = SweepGradient(cx, cy,
-                intArrayOf(0x00FFFFFF, 0x55FFFFFF, 0xFFFFFFFF.toInt(), 0x55FFFFFF, 0x00FFFFFF, 0x00FFFFFF, 0x66FFFFFF, 0x00FFFFFF),
+                intArrayOf(
+    0x0000D7FF,
+    0x5500D7FF,
+    0xFF00D7FF.toInt(),
+    0x5500D7FF,
+    0x0000D7FF,
+    0x0000D7FF,
+    0x6600D7FF,
+    0x0000D7FF
+)
                 floatArrayOf(0f, 0.12f, 0.22f, 0.32f, 0.45f, 0.6f, 0.78f, 1f))
         }
         val angle = (SystemClock.uptimeMillis() % 2400L) / 2400f * 360f
