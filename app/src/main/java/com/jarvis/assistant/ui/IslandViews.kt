@@ -108,7 +108,10 @@ class IslandFrame @JvmOverloads constructor(context: Context, attrs: AttributeSe
     0x0000D7FF,
     0x6600D7FF,
     0x0000D7FF
-)
+,    0x6600D7FF,
+    0x0000D7FF
+),
+floatArrayOf(0f, 0.12f, 0.22f, 0.32f, 0.45f, 0.6f, 0.78f, 1f))
                 floatArrayOf(0f, 0.12f, 0.22f, 0.32f, 0.45f, 0.6f, 0.78f, 1f))
         }
         val angle = (SystemClock.uptimeMillis() % 2400L) / 2400f * 360f
