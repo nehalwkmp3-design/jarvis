@@ -136,15 +136,13 @@ class TaskIsland(private val service: AccessibilityService) {
         val b = ui ?: create() ?: return
         val done = mode == Mode.DONE || mode == Mode.FAILED
 
-        b.islandOrb.visibility = if (done) View.GONE else View.VISIBLE
-        b.islandResult.visibility = if (done) View.VISIBLE else View.GONE
+        b.islandOrb.visibility = View.GONE
+b.expOrb.visibility = View.GONE
         if (done) {
             b.islandResult.setImageResource(if (mode == Mode.DONE) R.drawable.ic_check else R.drawable.ic_stop)
             b.islandResult.imageTintList = ColorStateList.valueOf(service.color(if (mode == Mode.DONE) R.color.ok else R.color.warn))
         }
         val orbMode = if (mode == Mode.LISTENING) ArcReactorView.Mode.LISTENING else ArcReactorView.Mode.WORKING
-        b.islandOrb.mode = orbMode
-        b.expOrb.mode = if (done) ArcReactorView.Mode.IDLE else orbMode
 
         val heard = partial?.invoke().orEmpty()
         b.islandText.text = when {
