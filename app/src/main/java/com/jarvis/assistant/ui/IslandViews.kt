@@ -190,3 +190,37 @@ class SpringInterpolator(private val damping: Float = 0.72f) : android.view.anim
         return 1 - decay * (kotlin.math.cos(wd * t) + (zeta * w / wd) * sin(wd * t))
     }
 }
+/** Three pulsing dots for the processing state. */
+class ProcessingDots @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null
+) : View(context, attrs) {
+
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.WHITE
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        val t = SystemClock.uptimeMillis() / 180f
+        val cy = height / 2f
+        val spacing = 7f * resources.displayMetrics.density
+        val radius = 2f * resources.displayMetrics.density
+
+        for (i in 0..2) {
+            val pulse = (sin(t - i * 1.5f) + 1f) / 2f
+            paint.alpha = (100 + pulse * 155).toInt()
+            val r = radius * (0.7f + pulse * 0.3f)
+
+            canvas.drawCircle(
+                width / 2f + (i - 1) * spacing,
+                cy,
+                r,
+                paint
+            )
+        }
+
+        if (isAttachedToWindow && visibility == VISIBLE) {
+            postInvalidateOnAnimation()
+        }
+    }
+}
