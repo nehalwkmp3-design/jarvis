@@ -194,7 +194,7 @@ class PhoneAgent(
         host.status(describe(call))
         return try {
             val toolStartedAt = android.os.SystemClock.elapsedRealtime()
-            var settleMs = 900L
+            var settleMs = 450L
             var waitMs = 0L
             var image: ByteArray? = null
             val message = when (call.name) {
@@ -242,7 +242,7 @@ class PhoneAgent(
                     if (it in setOf("back", "home", "recents", "notifications", "quick_settings")) a11y.pressKey(it)
                     else "Only back, home, recents, notifications and quick_settings can be pressed."
                 }
-                "open_app" -> { settleMs = 2500; a11y.openApp(a.getString("name")) }
+                "open_app" -> { settleMs = 1200; a11y.openApp(a.getString("name")) }
                 "wait" -> { settleMs = (a.optDouble("seconds", 2.0) * 1000).toLong().coerceIn(0, 15000); "Waited." }
                 "look_at_screen" -> {
                     if (!canScreenshot) "Screenshots are not available on this device or are turned off."
