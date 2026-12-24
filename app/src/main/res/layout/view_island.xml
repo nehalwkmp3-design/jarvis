@@ -44,6 +44,12 @@
             android:textSize="13sp"
             tools:text="Opening WhatsApp…" />
 
+<com.jarvis.assistant.ui.ProcessingDots
+    android:id="@+id/islandDots"
+    android:layout_width="30dp"
+    android:layout_height="16dp"
+    android:layout_marginStart="10dp"
+    android:visibility="gone" />
         <com.jarvis.assistant.ui.LevelBars
             android:id="@+id/islandBars"
             android:layout_width="20dp"
